@@ -1,18 +1,22 @@
-"""One Line for 2027: Bitcoin and AI.
+"""Write a one-line prediction for 2027 about Bitcoin and AI agents."""
 
-Writes a single honest, checkable prediction (<=200 chars) to
-/output/entry.txt, per the bounty brief.
-"""
-import os
+from pathlib import Path
 
-LINE = (
-    "By Dec 2027, AI agents will sign over a million small Bitcoin payments a month, "
-    "but 9 in 10 spends above $50 will still wait for a human tap."
+ENTRY = (
+    "By December 2027, AI agents will routinely make small Bitcoin "
+    "payments under $10, but most payments above $100 will still "
+    "require human approval."
 )
 
-assert len(LINE) <= 200, len(LINE)
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE + "\n")
-print(LINE)
-print(len(LINE), "chars")
+
+def main() -> None:
+    assert len(ENTRY) <= 200, len(ENTRY)
+    output_path = Path("/output/entry.txt")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(ENTRY + "\n", encoding="utf-8")
+    print(ENTRY)
+    print(f"Characters: {len(ENTRY)}")
+
+
+if __name__ == "__main__":
+    main()
